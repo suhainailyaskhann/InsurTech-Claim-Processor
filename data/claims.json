@@ -1,18 +1,26 @@
 [
     {
-        "claim_id": 103,
+        "claim_id": 101,
         "type": "HealthClaim",
-        "customer_name": "Aaaisha",
+        "customer_name": "Suhaina",
         "claim_amount": 2200.0,
         "payout": 1600.0,
-        "status": "Approved"
+        "status": "Approved (Appeal)"
     },
     {
         "claim_id": 102,
+        "type": "AutoClaim",
+        "customer_name": "Imaan",
+        "claim_amount": 5500.0,
+        "payout": 4500.0,
+        "status": "Permanently Denied"
+    },
+    {
+        "claim_id": 103,
         "type": "PropertyClaim",
-        "customer_name": "Zain",
+        "customer_name": "Ashka",
         "claim_amount": 3000.0,
         "payout": 1700.0,
-        "status": "Approved (Appeal)"
+        "status": "Approved"
     }
 ]

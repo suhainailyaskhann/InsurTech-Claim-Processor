@@ -1,3 +1,6 @@
+from models.exceptions import DuplicateClaimIDError
+
+
 class Node:
     def __init__(self, data):
         self.data = data
@@ -49,7 +52,19 @@ class ClaimHistoryList:
     def __init__(self):
         self.__head = None
 
+    def contains_id(self, claim_id):
+        current = self.__head
+        while current is not None:
+            if current.data.get_claim_id() == claim_id:
+                return True
+            current = current.next
+        return False
+
     def append(self, claim):
+        if self.contains_id(claim.get_claim_id()):
+            raise DuplicateClaimIDError(
+                f"Claim ID {claim.get_claim_id()} already exists in the system."
+            )
         new_node = Node(claim)
         if self.__head is None:
             self.__head = new_node
@@ -66,4 +81,3 @@ class ClaimHistoryList:
             results.append(current.data)
             current = current.next
         return results
-    
